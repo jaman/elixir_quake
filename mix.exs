@@ -1,7 +1,7 @@
 defmodule ElixirQuake.MixProject do
   use Mix.Project
 
-  @version "0.3.0"
+  @version "0.3.1"
   @source_url "https://github.com/jaman/elixir_quake"
 
   def project do
@@ -43,7 +43,7 @@ defmodule ElixirQuake.MixProject do
       family(:cauldron_3d, "~> 0.5.1", "../cauldron/cauldron_3d", []),
       family(:cauldron_3d_formats, "~> 0.5.1", "../cauldron/cauldron_3d_formats", []),
       family(:quake_c, "~> 0.5.1", "../cauldron/quake_c", []),
-      family(:quake_server, "~> 0.1.1", "../quake_server", []),
+      family(:quake_server, "~> 0.2.0", "../quake_server", []),
       family(:cauldron_core, "~> 0.5.1", "../cauldron/cauldron_core", []),
       family(:cauldron_2d, "~> 0.5.1", "../cauldron/cauldron_2d", []),
       family(:cauldron_2d_drafter, "~> 0.5.0", "../cauldron/cauldron_2d_drafter", []),
