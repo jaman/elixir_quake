@@ -1,6 +1,6 @@
 defmodule ElixirQuake.Gpu.Eye do
   @moduledoc """
-  The view's eye as a `CauldronGPU.Camera`: at the view camera's origin, turned by its
+  The view's eye as a `Cauldron3D.Scene.Camera`: at the view camera's origin, turned by its
   pitch, yaw and roll, drawing into the part of the picture `ElixirQuake.Screen` gives
   the world view, with Quake's vertical field of view (that of 90 degrees across a 4:3
   picture) over that part's height and its width as wide as it shows on screen.
@@ -8,7 +8,7 @@ defmodule ElixirQuake.Gpu.Eye do
       ElixirQuake.Gpu.Eye.camera(view.camera, layout, scale, snap?)
   """
 
-  alias CauldronGPU.{Camera, Quat}
+  alias Cauldron3D.Scene.{Camera, Quat}
   alias ElixirQuake.Screen
 
   @quake_tangent 0.75
@@ -18,7 +18,7 @@ defmodule ElixirQuake.Gpu.Eye do
   @doc """
   The camera for `eye` (`%{origin:, angles:}`, angles `{pitch, yaw, roll}` in degrees,
   pitch above zero looking down) in a picture laid out as `layout`, map units `scale`
-  metres each; `snap?` places it without moving from where it was.
+  meters each; `snap?` places it without moving from where it was.
   """
   @spec camera(map(), Screen.t(), number(), boolean()) :: Camera.t()
   def camera(%{origin: {x, y, z}, angles: {pitch, yaw, roll}}, %Screen{} = layout, scale, snap?) do

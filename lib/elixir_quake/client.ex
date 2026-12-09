@@ -31,7 +31,7 @@ defmodule ElixirQuake.Client do
       `A` chooses and `B` goes back
   """
 
-  @behaviour Cauldron2D.Client.Game
+  use Cauldron2D.Client.Game
 
   alias ElixirQuake.{Assets, Game, Gpu, Menu, Render, View}
 

@@ -1,24 +1,24 @@
 defmodule ElixirQuake.Gpu.Boards do
   @moduledoc """
   A view's sprites (`.spr` things: explosions, flames, bubbles) and particles as one
-  `CauldronGPU.Billboards` mesh facing the camera, put again each tick under the same
+  `Cauldron3D.Scene.Billboards` mesh facing the camera, put again each tick under the same
   mesh id and shown as one instance.
 
       {changes, handle, models} = ElixirQuake.Gpu.Boards.changes(view, camera, scale, handle, models, target, id)
 
   A sprite is its picture at the entity's frame, the picture's own origin pixel on the
   entity, upright sprites turning only about the vertical. A particle is a square one
-  map unit across in its palette colour. Both are drawn unlit.
+  map unit across in its palette color. Both are drawn unlit.
   """
 
   alias Cauldron3D.Formats.Spr
-  alias CauldronGPU.{Billboards, Camera, Handle, Instance, Target}
+  alias Cauldron3D.Scene.{Billboards, Camera, Handle, Instance, Target}
   alias ElixirQuake.Assets
   alias ElixirQuake.Gpu.Models
 
   @doc """
   The changes showing `view`'s sprites and particles as instance `id`, seen by `camera`,
-  map units `scale` metres each; `handle` is the mesh handle from last time (`nil` at
+  map units `scale` meters each; `handle` is the mesh handle from last time (`nil` at
   first). Answers the changes, the mesh handle to keep and the models.
   """
   @spec changes(
@@ -29,7 +29,7 @@ defmodule ElixirQuake.Gpu.Boards do
           Models.t(),
           Target.t(),
           pos_integer()
-        ) :: {[CauldronGPU.Stream.change()], Handle.t() | nil, Models.t()}
+        ) :: {[Cauldron3D.Scene.Stream.change()], Handle.t() | nil, Models.t()}
   def changes(view, camera, scale, handle, models, target, id) do
     {sprites, materials, models} = sprites(view, scale, models, target)
     {particles, materials, models} = particles(view, scale, materials, models, target)
@@ -83,10 +83,10 @@ defmodule ElixirQuake.Gpu.Boards do
   end
 
   defp particles(view, scale, materials, models, target) do
-    Enum.reduce(view.particles, {[], materials, models}, fn %{origin: origin, colour: colour},
+    Enum.reduce(view.particles, {[], materials, models}, fn %{origin: origin, color: color},
                                                             {boards, materials, models} ->
-      {material, models} = Models.colour_material(models, target, colour)
-      key = {:colour, colour}
+      {material, models} = Models.color_material(models, target, color)
+      key = {:color, color}
       board = %{at: point(origin, scale), size: {scale, scale}, key: key}
       {[board | boards], Map.put(materials, key, material), models}
     end)

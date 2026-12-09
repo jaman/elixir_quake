@@ -26,12 +26,18 @@ sets the size itself, `png` sends each frame as a PNG (about a third smaller, fo
 over ssh, at more CPU), `swap` replaces each frame without a blank between, and `none`
 draws at the window's cells instead. The default is `native:1,swap`.
 
+Where the machine has a graphics card, it draws the picture: in the terminal, or in a
+window of its own with the picture option `window`; `software` draws without it. When
+the setup page says no graphics card renderer is built, `mix cauldron_gpu.setup` finds
+or installs what the renderer needs and builds it. Until then the picture is drawn in
+software.
+
 No game data is included. Two sources work:
 
 * id Software's shareware `pak0.pak` (episode 1), which may be passed on unchanged; the
   registered game's paks may not
 * [LibreQuake](https://github.com/lavenderdotpet/LibreQuake), a free replacement with its
-  own maps, art and QuakeC under the BSD licence; both its `BSP29` and `BSP2` maps load
+  own maps, art and QuakeC under the BSD license; both its `BSP29` and `BSP2` maps load
 
 The view keeps Quake's vertical field of view, that of 90 degrees across a 4:3 screen,
 so a wide terminal sees further to the sides rather than losing the bottom of the view
@@ -77,7 +83,7 @@ pressing the left stick) runs, `A` jumps, `X` looks ahead, the bumpers change we
 * the picture: lightmapped world with animated light styles, sky, rippling liquids,
   models lit from the floor below them, sprites, the held weapon with bob, particles
   (blood, puffs, explosions, lava and teleport splashes, rocket, grenade, gib and magic
-  trails), lightning beams, the status bar, notify and centred messages, the
+  trails), lightning beams, the status bar, notify and centered messages, the
   intermission tally, the episode's closing text, and the screen washes of damage,
   bonuses, power-ups and liquid
 * sounds placed in the world from the game's `.wav` files
@@ -86,8 +92,8 @@ pressing the left stick) runs, `A` jumps, `X` looks ahead, the bumpers change we
 
 * ambient looping sounds (water, wind, torches) and the music: the shareware's music was
   CD audio, and LibreQuake's is Ogg Vorbis, which `TuningFork` does not read
-* dynamic lights (muzzle flashes, rockets and explosions lighting the walls), coloured
-  `.lit` lighting, the underwater picture warp, player colour translation
+* dynamic lights (muzzle flashes, rockets and explosions lighting the walls), colored
+  `.lit` lighting, the underwater picture warp, player color translation
 * saving and loading, demos, deathmatch and cooperative play, the console
 * mission pack (`hipnotic`, `rogue`) extensions
 
@@ -126,7 +132,7 @@ QUAKE_DIR=path/to/quake mix test
 
 Without `QUAKE_DIR` the test that plays a level is skipped.
 
-## Licence
+## License
 
 GPL-2.0-or-later. Quake's source was released by id Software under the GPL; the server
 physics, monster movement, builtins, client effects and the model normals here follow it
@@ -135,4 +141,4 @@ MIT and contains no Quake code or data.
 
 Quake's own data — the shareware and registered paks — is id Software's (now ZeniMax's)
 and is not covered by that release; this package only reads it from files the player
-supplies. LibreQuake's data is under its own licences.
+supplies. LibreQuake's data is under its own licenses.

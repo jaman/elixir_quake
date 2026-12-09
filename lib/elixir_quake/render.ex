@@ -189,7 +189,7 @@ defmodule ElixirQuake.Render do
   defp particles(particles, sight) do
     {right, up} = {Vec.scale(sight.right, 1.0), Vec.scale(sight.up, 1.0)}
 
-    for %{origin: origin, colour: colour} <- particles,
+    for %{origin: origin, color: color} <- particles,
         Cauldron3D.View.in_front?(sight, origin) do
       %Polygon{
         points: [
@@ -198,7 +198,7 @@ defmodule ElixirQuake.Render do
           origin |> Vec.add(right) |> Vec.add(up),
           Vec.add(origin, up)
         ],
-        paint: {:flat, colour}
+        paint: {:flat, color}
       }
     end
   end

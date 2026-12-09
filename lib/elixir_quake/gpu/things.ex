@@ -19,12 +19,12 @@ defmodule ElixirQuake.Gpu.Things do
   2.0 as the map's lightmaps are. The held weapon is drawn in front of the world.
   """
 
+  alias Cauldron3D.Scene.{AliasModel, Bsp, Instance, Placement}
   alias Cauldron3D.Vec
-  alias CauldronGPU.{AliasModel, Instance, Placement}
   alias ElixirQuake.{Assets, LightPoint}
   alias ElixirQuake.Gpu.Models
 
-  @type item :: {term(), (pos_integer(), boolean() -> [CauldronGPU.Stream.change()])}
+  @type item :: {term(), (pos_integer(), boolean() -> [Cauldron3D.Scene.Stream.change()])}
 
   @beam_step 30.0
   @weapon_darkest 24
@@ -32,7 +32,7 @@ defmodule ElixirQuake.Gpu.Things do
   @light_unit 2 / 255
 
   @doc "The items of `view`, whose map is uploaded as `world`."
-  @spec items(map(), CauldronGPU.Bsp.t(), Models.t(), CauldronGPU.Target.t()) ::
+  @spec items(map(), Cauldron3D.Scene.Bsp.t(), Models.t(), Cauldron3D.Scene.Target.t()) ::
           {[item()], Models.t()}
   def items(view, world, models, target) do
     %{bsp: bsp} = Assets.map(view.map)
@@ -53,7 +53,7 @@ defmodule ElixirQuake.Gpu.Things do
   end
 
   defp thing(key, %{model: "*" <> number} = thing, context, models) do
-    case CauldronGPU.Bsp.model(context.world, String.to_integer(number)) do
+    case Bsp.model(context.world, String.to_integer(number)) do
       nil -> {[], models}
       {mesh, materials} -> {[brush(key, mesh, materials, thing, context.world.scale)], models}
     end
@@ -90,7 +90,7 @@ defmodule ElixirQuake.Gpu.Things do
         {[], models}
 
       {item, models} ->
-        case CauldronGPU.Bsp.model(item, 0) do
+        case Bsp.model(item, 0) do
           nil -> {[], models}
           {mesh, materials} -> {[brush(key, mesh, materials, thing, item.scale)], models}
         end
@@ -184,8 +184,8 @@ defmodule ElixirQuake.Gpu.Things do
   end
 
   defp shading(ambient, directional, {x, y, z}) do
-    {grey(ambient * @light_unit), grey(directional * @light_unit), {x, z, -y}}
+    {gray(ambient * @light_unit), gray(directional * @light_unit), {x, z, -y}}
   end
 
-  defp grey(value), do: {value, value, value}
+  defp gray(value), do: {value, value, value}
 end

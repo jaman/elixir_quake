@@ -1,7 +1,7 @@
 defmodule ElixirQuake.Effects do
   @moduledoc """
   What the player's screen shows besides the world: particles and trails, lightning
-  beams, the colour washes of damage, bonuses, power-ups and liquids, the kick of being
+  beams, the color washes of damage, bonuses, power-ups and liquids, the kick of being
   hit, the pain face, printed messages, the intermission and the closing text.
 
       effects = ElixirQuake.Effects.handle(effects, event, context)
@@ -51,7 +51,7 @@ defmodule ElixirQuake.Effects do
   def handle(%__MODULE__{} = fx, {:sound, sound}, _context),
     do: %{fx | sounds: [sound | fx.sounds]}
 
-  def handle(fx, {:particles, %{origin: o, direction: d, colour: c, count: n}}, ctx),
+  def handle(fx, {:particles, %{origin: o, direction: d, color: c, count: n}}, ctx),
     do: %{fx | particles: Particles.effect(fx.particles, o, d, c, n, ctx.time)}
 
   def handle(fx, {:temp, kind, data}, ctx), do: temp(fx, kind, data, ctx)
@@ -78,7 +78,7 @@ defmodule ElixirQuake.Effects do
     count = max(blood * 0.5 + armor * 0.5, 10)
     {_, percent} = fx.damage
 
-    colour =
+    color =
       cond do
         armor > blood -> {200, 100, 100}
         armor > 0 -> {220, 50, 50}
@@ -90,7 +90,7 @@ defmodule ElixirQuake.Effects do
 
     %{
       fx
-      | damage: {colour, min(percent + 3 * count, 150.0)},
+      | damage: {color, min(percent + 3 * count, 150.0)},
         pain_until: ctx.time + 0.2,
         kick: %{
           until: ctx.time + 0.5,
@@ -128,13 +128,13 @@ defmodule ElixirQuake.Effects do
   @doc "Move everything on by `seconds` to `now`."
   @spec run(t(), float(), float()) :: t()
   def run(%__MODULE__{} = fx, seconds, now) do
-    {colour, percent} = fx.damage
+    {color, percent} = fx.damage
 
     %{
       fx
       | particles: Particles.run(fx.particles, seconds, now),
         beams: Enum.filter(fx.beams, &(&1.until > now)),
-        damage: {colour, max(percent - seconds * 150, 0.0)},
+        damage: {color, max(percent - seconds * 150, 0.0)},
         bonus: max(fx.bonus - seconds * 100, 0.0),
         notify: Enum.filter(fx.notify, fn {_, until} -> until > now end),
         center: if(fx.center && elem(fx.center, 1) > now, do: fx.center)
@@ -146,7 +146,7 @@ defmodule ElixirQuake.Effects do
   def take_sounds(%__MODULE__{} = fx), do: {Enum.reverse(fx.sounds), %{fx | sounds: []}}
 
   @doc """
-  The colour washes in force, as `[{{r, g, b}, percent}]`, given the player's items and
+  The color washes in force, as `[{{r, g, b}, percent}]`, given the player's items and
   the contents at the eye.
   """
   @spec washes(t(), integer(), integer()) :: [{{byte(), byte(), byte()}, float()}]
@@ -181,7 +181,7 @@ defmodule ElixirQuake.Effects do
 
   defp temp(fx, kind, %{origin: origin}, ctx)
        when kind in [:spike, :superspike, :gunshot, :wizspike, :knightspike] do
-    {colour, count} =
+    {color, count} =
       case kind do
         :spike -> {0, 10}
         :wizspike -> {20, 30}
@@ -191,8 +191,7 @@ defmodule ElixirQuake.Effects do
 
     fx = %{
       fx
-      | particles:
-          Particles.effect(fx.particles, origin, {0.0, 0.0, 0.0}, colour, count, ctx.time)
+      | particles: Particles.effect(fx.particles, origin, {0.0, 0.0, 0.0}, color, count, ctx.time)
     }
 
     case kind do

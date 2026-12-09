@@ -1,7 +1,7 @@
 defmodule ElixirQuake.Text do
   @moduledoc """
   Text in Quake's console font (`conchars`, sixteen rows of sixteen 8 by 8 characters),
-  drawn onto a `Cauldron3D.Frame`. Colour 0 of the font is see-through.
+  drawn onto a `Cauldron3D.Frame`. Color 0 of the font is see-through.
 
       frame = ElixirQuake.Text.draw(frame, "You got the shells", {8, 8})
   """
@@ -9,7 +9,7 @@ defmodule ElixirQuake.Text do
   alias Cauldron3D.{Frame, Texture}
   alias ElixirQuake.Assets
 
-  @doc "`text` with its top left at `{x, y}`; `:alternate` draws it in the font's other colour."
+  @doc "`text` with its top left at `{x, y}`; `:alternate` draws it in the font's other color."
   @spec draw(Frame.t(), String.t(), {integer(), integer()}, keyword()) :: Frame.t()
   def draw(%Frame{} = frame, text, {x, y}, opts \\ []) do
     font = Assets.pictures()["conchars"]
@@ -50,9 +50,9 @@ defmodule ElixirQuake.Text do
     end
   end
 
-  @doc "Lines of text as one frame `width` wide, each centred, on colour `clear`, for drawing over a picture."
-  @spec centred([String.t()], pos_integer(), byte()) :: Frame.t()
-  def centred(lines, width, clear \\ 0) do
+  @doc "Lines of text as one frame `width` wide, each centered, on color `clear`, for drawing over a picture."
+  @spec centered([String.t()], pos_integer(), byte()) :: Frame.t()
+  def centered(lines, width, clear \\ 0) do
     height = max(length(lines), 1) * 8
     blank = %Frame{width: width, height: height, pixels: :binary.copy(<<clear>>, width * height)}
 

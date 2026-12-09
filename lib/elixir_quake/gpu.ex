@@ -23,7 +23,7 @@ defmodule ElixirQuake.Gpu do
   (`ElixirQuake.Gpu.Slots`).
   """
 
-  alias CauldronGPU.{Handle, Target, Texture}
+  alias Cauldron3D.Scene.{Handle, Target, Texture}
   alias ElixirQuake.{Assets, Screen}
   alias ElixirQuake.Gpu.{Boards, Eye, Models, Overlay, Slots, Things, World}
 
@@ -35,8 +35,8 @@ defmodule ElixirQuake.Gpu do
 
   @type t :: %__MODULE__{
           map: String.t(),
-          world: CauldronGPU.Bsp.t(),
-          sky: CauldronGPU.Environment.sky_picture(),
+          world: Cauldron3D.Scene.Bsp.t(),
+          sky: Cauldron3D.Scene.Environment.sky_picture(),
           models: Models.t(),
           slots: Slots.t(),
           boards: Handle.t() | nil,
@@ -45,7 +45,7 @@ defmodule ElixirQuake.Gpu do
           eye: {number(), number(), number()} | nil
         }
   @type gpu :: (Target.t(), t() | nil, {pos_integer(), pos_integer()}, number() ->
-                  {[CauldronGPU.Stream.change()], t()})
+                  {[Cauldron3D.Scene.Stream.change()], t()})
 
   @enforce_keys [:map, :world, :sky, :models, :slots]
   defstruct [:map, :world, :sky, :models, :slots, boards: nil, overlay: nil, gamma: nil, eye: nil]
@@ -57,7 +57,7 @@ defmodule ElixirQuake.Gpu do
 
   @doc "One tick of `view` at `size` pixels: the changes to submit through `target` and the cache to keep."
   @spec frame(map(), keyword(), Target.t(), t() | nil, {pos_integer(), pos_integer()}, number()) ::
-          {[CauldronGPU.Stream.change()], t()}
+          {[Cauldron3D.Scene.Stream.change()], t()}
   def frame(view, opts, target, cache, size, aspect) do
     options = Keyword.get(opts, :options, %{})
     gamma = Map.get(options, :gamma, 1.0)

@@ -19,7 +19,7 @@ defmodule ElixirQuake.Menu do
   loading and saving answer that they are not part of this game.
   """
 
-  alias Cauldron2D.Input
+  alias Cauldron.Input
   alias ElixirQuake.Menu.Quit
 
   defstruct page: :main,

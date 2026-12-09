@@ -1,33 +1,33 @@
 defmodule ElixirQuake.Gpu.Models do
   @moduledoc """
   The models, pictures and materials a map's picture uses on a graphics card, each
-  uploaded through a `CauldronGPU.Target` the first time it is asked for and kept until
+  uploaded through a `Cauldron3D.Scene.Target` the first time it is asked for and kept until
   `release/2`.
 
       models = ElixirQuake.Gpu.Models.new(palette)
       {model, models} = ElixirQuake.Gpu.Models.alias_model(models, target, "progs/soldier.mdl")
       {material, models} = ElixirQuake.Gpu.Models.alias_material(models, target, "progs/soldier.mdl", 0)
 
-  Palette colour 255 of a sprite is see-through.
+  Palette color 255 of a sprite is see-through.
   """
 
   alias Cauldron3D.Formats.Mdl
-  alias CauldronGPU.{AliasModel, Handle, Material, Target, Texture}
+  alias Cauldron3D.Scene.{AliasModel, Bsp, Handle, Material, Target, Texture}
   alias ElixirQuake.Assets
 
-  @type t :: %__MODULE__{palette: binary(), colours: tuple(), kept: map()}
+  @type t :: %__MODULE__{palette: binary(), colors: tuple(), kept: map()}
 
-  @enforce_keys [:palette, :colours]
-  defstruct [:palette, :colours, kept: %{}]
+  @enforce_keys [:palette, :colors]
+  defstruct [:palette, :colors, kept: %{}]
 
   @doc "Nothing uploaded yet; `palette` is the game's 768-byte palette."
   @spec new(binary()) :: t()
   def new(palette) do
-    colours = for(<<r, g, b <- palette>>, do: <<r, g, b, 255>>) |> List.to_tuple()
-    %__MODULE__{palette: palette, colours: colours}
+    colors = for(<<r, g, b <- palette>>, do: <<r, g, b, 255>>) |> List.to_tuple()
+    %__MODULE__{palette: palette, colors: colors}
   end
 
-  @doc "The alias model file `name` uploaded (`CauldronGPU.AliasModel`), or `nil` when it is not one."
+  @doc "The alias model file `name` uploaded (`Cauldron3D.Scene.AliasModel`), or `nil` when it is not one."
   @spec alias_model(t(), Target.t(), String.t()) :: {AliasModel.t() | nil, t()}
   def alias_model(models, target, name) do
     kept(models, {:alias, name}, fn ->
@@ -49,12 +49,12 @@ defmodule ElixirQuake.Gpu.Models do
   end
 
   @doc "The brush model file `name` (an item box such as `maps/b_bh25.bsp`) uploaded, or `nil`."
-  @spec brush_model(t(), Target.t(), String.t()) :: {CauldronGPU.Bsp.t() | nil, t()}
+  @spec brush_model(t(), Target.t(), String.t()) :: {Cauldron3D.Scene.Bsp.t() | nil, t()}
   def brush_model(models, target, name) do
     kept(models, {:brush, name}, fn ->
       case Assets.model(name) do
         %{kind: :brush, data: %{bsp: bsp}} ->
-          CauldronGPU.Bsp.upload(target, bsp, models.palette, filter: :nearest)
+          Bsp.upload(target, bsp, models.palette, filter: :nearest)
 
         _ ->
           nil
@@ -66,7 +66,7 @@ defmodule ElixirQuake.Gpu.Models do
   @spec sprite_material(t(), Target.t(), String.t(), map()) :: {Handle.t(), t()}
   def sprite_material(models, target, name, %{texture: picture} = shown) do
     kept(models, {:sprite, name, :erlang.phash2(shown)}, fn ->
-      pixels = for <<index <- picture.pixels>>, into: <<>>, do: clear(models.colours, index)
+      pixels = for <<index <- picture.pixels>>, into: <<>>, do: clear(models.colors, index)
 
       texture =
         Target.texture(target, %Texture{
@@ -86,15 +86,15 @@ defmodule ElixirQuake.Gpu.Models do
     end)
   end
 
-  @doc "An unlit material of palette colour `colour`, for particles."
-  @spec colour_material(t(), Target.t(), byte()) :: {Handle.t(), t()}
-  def colour_material(models, target, colour) do
-    kept(models, {:colour, colour}, fn ->
+  @doc "An unlit material of palette color `color`, for particles."
+  @spec color_material(t(), Target.t(), byte()) :: {Handle.t(), t()}
+  def color_material(models, target, color) do
+    kept(models, {:color, color}, fn ->
       texture =
         Target.texture(target, %Texture{
           width: 1,
           height: 1,
-          pixels: elem(models.colours, colour),
+          pixels: elem(models.colors, color),
           filter: :nearest,
           mipmaps: false
         })
@@ -113,8 +113,8 @@ defmodule ElixirQuake.Gpu.Models do
     |> Enum.each(&Target.release(target, &1))
   end
 
-  defp clear(_colours, 255), do: <<0, 0, 0, 0>>
-  defp clear(colours, index), do: elem(colours, index)
+  defp clear(_colors, 255), do: <<0, 0, 0, 0>>
+  defp clear(colors, index), do: elem(colors, index)
 
   defp kept(%__MODULE__{kept: kept} = models, key, make) do
     case kept do
@@ -131,7 +131,7 @@ defmodule ElixirQuake.Gpu.Models do
   defp handles(%Handle{keeps: keeps} = handle), do: [handle | keeps]
   defp handles(%AliasModel{} = model), do: AliasModel.handles(model)
 
-  defp handles(%CauldronGPU.Bsp{} = world),
+  defp handles(%Cauldron3D.Scene.Bsp{} = world),
     do:
       world.handles ++ Enum.flat_map(world.models, fn {mesh, materials} -> [mesh | materials] end)
 end

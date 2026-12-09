@@ -1,14 +1,14 @@
 defmodule ElixirQuake.Gpu.World do
   @moduledoc """
   A map on a graphics card: its textures, lightmaps and brush models uploaded
-  (`CauldronGPU.Bsp`, textures drawn unfiltered as Quake draws them), its sky's two
+  (`Cauldron3D.Scene.Bsp`, textures drawn unfiltered as Quake draws them), its sky's two
   layers, and the changes that set the scene up for it.
 
       {world, sky} = ElixirQuake.Gpu.World.upload(target, "e1m1")
       changes = [ElixirQuake.Gpu.World.environment(sky, 1.0) | ElixirQuake.Gpu.World.opening(world, 1)]
   """
 
-  alias CauldronGPU.{Bsp, Environment, Instance, Target}
+  alias Cauldron3D.Scene.{Bsp, Environment, Instance, Target}
   alias ElixirQuake.Assets
 
   @doc "Map `name` uploaded through `target`, with its sky picture (`nil` when it has no sky)."
@@ -21,7 +21,7 @@ defmodule ElixirQuake.Gpu.World do
 
   @doc """
   The surroundings of a Quake picture: lit by baked light alone, which scales the
-  textures' display colours as Quake's colour table does, with no tone curve, fog,
+  textures' display colors as Quake's color table does, with no tone curve, fog,
   reflections or glow; `sky` in the sky; the finished picture curved by `gamma` (0.5 to
   1, lower brighter), as the player's brightness option curves the palette.
   """
@@ -41,7 +41,7 @@ defmodule ElixirQuake.Gpu.World do
   end
 
   @doc "The changes that turn every effect off and place the map's world model as instance `id`."
-  @spec opening(Bsp.t(), pos_integer()) :: [CauldronGPU.Stream.change()]
+  @spec opening(Bsp.t(), pos_integer()) :: [Cauldron3D.Scene.Stream.change()]
   def opening(%Bsp{} = world, id) do
     {mesh, materials} = Bsp.model(world, 0)
 

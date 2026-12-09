@@ -1,6 +1,6 @@
 defmodule ElixirQuake.Menu.Draw do
   @moduledoc """
-  Quake's menus drawn as Quake draws them, on a 320 by 200 canvas whose colour 255 is
+  Quake's menus drawn as Quake draws them, on a 320 by 200 canvas whose color 255 is
   see-through: the plaque and title pictures, the spinning cursor, options with their
   sliders and switches, the controls with their keys, the help pages and the quit box.
 
@@ -29,7 +29,7 @@ defmodule ElixirQuake.Menu.Draw do
   def canvas(%Menu{} = menu, time),
     do: draw(menu.page, menu, menu.settings, time, Frame.new(320, 200, 255))
 
-  @doc "Every other pixel of `frame` set to colour 0, as Quake darkens the game behind a menu."
+  @doc "Every other pixel of `frame` set to color 0, as Quake darkens the game behind a menu."
   @spec fade(Frame.t()) :: Frame.t()
   def fade(%Frame{width: width, pixels: pixels} = frame) do
     rows =
@@ -40,9 +40,9 @@ defmodule ElixirQuake.Menu.Draw do
   end
 
   defp checker(row, parity) do
-    for {colour, x} <- Enum.with_index(:binary.bin_to_list(row)),
+    for {color, x} <- Enum.with_index(:binary.bin_to_list(row)),
         into: <<>>,
-        do: if(rem(x, 2) != parity, do: <<0>>, else: <<colour>>)
+        do: if(rem(x, 2) != parity, do: <<0>>, else: <<color>>)
   end
 
   defp draw(:main, menu, _settings, time, canvas) do

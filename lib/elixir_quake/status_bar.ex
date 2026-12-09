@@ -1,8 +1,8 @@
 defmodule ElixirQuake.StatusBar do
   @moduledoc """
   Quake's status bar, 320 by 48: the inventory bar (weapons held, ammunition counts,
-  keys, power-ups and runes) over the main bar (armour, face, health, ammunition).
-  Colour 255 is see-through.
+  keys, power-ups and runes) over the main bar (armor, face, health, ammunition).
+  Color 255 is see-through.
 
       ElixirQuake.StatusBar.draw(stats, time)
 

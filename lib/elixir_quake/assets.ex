@@ -116,7 +116,7 @@ defmodule ElixirQuake.Assets do
 
   @doc """
   Quake's texture kinds by name: `sky…` is sky, split into a front layer (the left half,
-  colour 0 see-through) and a back layer; `*…` is liquid; `trigger…` and `clip…` are
+  color 0 see-through) and a back layer; `*…` is liquid; `trigger…` and `clip…` are
   hidden; everything else is solid.
   """
   @spec texture(String.t(), [Texture.t()]) :: map()

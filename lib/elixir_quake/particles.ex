@@ -4,7 +4,7 @@ defmodule ElixirQuake.Particles do
   trails behind rockets, grenades, gibs and magic missiles, each moving by its kind and
   dying at its time.
 
-      particles = ElixirQuake.Particles.effect([], origin, direction, colour, count, now)
+      particles = ElixirQuake.Particles.effect([], origin, direction, color, count, now)
       particles = ElixirQuake.Particles.run(particles, seconds, now)
   """
 
@@ -16,24 +16,24 @@ defmodule ElixirQuake.Particles do
   @type particle :: %{
           origin: tuple(),
           velocity: tuple(),
-          colour: byte(),
+          color: byte(),
           die: float(),
           kind: atom(),
           ramp: float()
         }
 
-  @doc "`count` particles of palette colour `colour` thrown from `origin` along `direction`; 1024 is an explosion."
+  @doc "`count` particles of palette color `color` thrown from `origin` along `direction`; 1024 is an explosion."
   @spec effect([particle()], tuple(), tuple(), integer(), integer(), float()) :: [particle()]
-  def effect(particles, origin, _direction, _colour, 1024, now),
+  def effect(particles, origin, _direction, _color, 1024, now),
     do: explosion(particles, origin, now)
 
-  def effect(particles, origin, {dx, dy, dz}, colour, count, now) do
+  def effect(particles, origin, {dx, dy, dz}, color, count, now) do
     new =
       for _ <- 1..max(count, 1)//1 do
         %{
           origin: jitter(origin, 16, 8),
           velocity: {dx * 15, dy * 15, dz * 15},
-          colour: Bitwise.band(colour, 0xF8) + :rand.uniform(8) - 1,
+          color: Bitwise.band(color, 0xF8) + :rand.uniform(8) - 1,
           die: now + 0.1 * (:rand.uniform(5) - 1),
           kind: :slowgrav,
           ramp: 0.0
@@ -51,7 +51,7 @@ defmodule ElixirQuake.Particles do
         %{
           origin: jitter(origin, 32, 16),
           velocity: {spread(512), spread(512), spread(512)},
-          colour: elem(@ramp1, 0),
+          color: elem(@ramp1, 0),
           die: now + 5,
           kind: if(rem(i, 2) == 1, do: :explode, else: :explode2),
           ramp: (:rand.uniform(4) - 1) / 1
@@ -61,7 +61,7 @@ defmodule ElixirQuake.Particles do
     keep(new ++ particles)
   end
 
-  @doc "A tarbaby's burst: 1024 particles in two colours."
+  @doc "A tarbaby's burst: 1024 particles in two colors."
   @spec blob([particle()], tuple(), float()) :: [particle()]
   def blob(particles, origin, now) do
     new =
@@ -71,7 +71,7 @@ defmodule ElixirQuake.Particles do
         %{
           origin: jitter(origin, 32, 16),
           velocity: {spread(512), spread(512), spread(512)},
-          colour: if(odd?, do: 66, else: 150) + :rand.uniform(6) - 1,
+          color: if(odd?, do: 66, else: 150) + :rand.uniform(6) - 1,
           die: now + 1 + (:rand.uniform(2) - 1) * 0.4,
           kind: if(odd?, do: :blob, else: :blob2),
           ramp: 0.0
@@ -93,7 +93,7 @@ defmodule ElixirQuake.Particles do
         %{
           origin: {x + dx, y + dy, z + :rand.uniform(64) - 1},
           velocity: Cauldron3D.Vec.scale(Cauldron3D.Vec.normalize(dir), speed),
-          colour: 224 + :rand.uniform(8) - 1,
+          color: 224 + :rand.uniform(8) - 1,
           die: now + 2 + (:rand.uniform(32) - 1) * 0.02,
           kind: :slowgrav,
           ramp: 0.0
@@ -116,7 +116,7 @@ defmodule ElixirQuake.Particles do
              z + k + :rand.uniform(4) - 1.0},
           velocity:
             Cauldron3D.Vec.scale(Cauldron3D.Vec.normalize({j * 8.0, i * 8.0, k * 8.0}), speed),
-          colour: 7 + :rand.uniform(8) - 1,
+          color: 7 + :rand.uniform(8) - 1,
           die: now + 0.2 + (:rand.uniform(8) - 1) * 0.02,
           kind: :slowgrav,
           ramp: 0.0
@@ -163,7 +163,7 @@ defmodule ElixirQuake.Particles do
 
         Map.merge(base, %{
           origin: jitter(at, 6, 3),
-          colour: elem(@ramp3, ramp),
+          color: elem(@ramp3, ramp),
           kind: :fire,
           ramp: ramp / 1
         })
@@ -173,7 +173,7 @@ defmodule ElixirQuake.Particles do
 
         Map.merge(base, %{
           origin: jitter(at, 6, 3),
-          colour: elem(@ramp3, ramp),
+          color: elem(@ramp3, ramp),
           kind: :fire,
           ramp: ramp / 1
         })
@@ -181,19 +181,19 @@ defmodule ElixirQuake.Particles do
       blood when blood in [:blood, :slight_blood] ->
         Map.merge(base, %{
           origin: jitter(at, 6, 3),
-          colour: 67 + :rand.uniform(4) - 1,
+          color: 67 + :rand.uniform(4) - 1,
           kind: :grav
         })
 
       tracer when tracer in [:tracer, :tracer2] ->
-        colour = if(tracer == :tracer, do: 52, else: 230) + Bitwise.bsl(Bitwise.band(n, 4), 1)
+        color = if(tracer == :tracer, do: 52, else: 230) + Bitwise.bsl(Bitwise.band(n, 4), 1)
         velocity = if rem(n, 2) == 1, do: {30 * dy, -30 * dx, 0.0}, else: {-30 * dy, 30 * dx, 0.0}
-        Map.merge(base, %{colour: colour, kind: :static, die: now + 0.5, velocity: velocity})
+        Map.merge(base, %{color: color, kind: :static, die: now + 0.5, velocity: velocity})
 
       :voor ->
         Map.merge(base, %{
           origin: jitter(at, 16, 8),
-          colour: 9 * 16 + 8 + :rand.uniform(4) - 1,
+          color: 9 * 16 + 8 + :rand.uniform(4) - 1,
           kind: :static,
           die: now + 0.3
         })
@@ -214,7 +214,7 @@ defmodule ElixirQuake.Particles do
 
     if ramp >= 6,
       do: nil,
-      else: %{p | ramp: ramp, colour: elem(@ramp3, trunc(ramp)), velocity: {vx, vy, vz + grav}}
+      else: %{p | ramp: ramp, color: elem(@ramp3, trunc(ramp)), velocity: {vx, vy, vz + grav}}
   end
 
   defp step(%{kind: :explode} = p, seconds, grav) do
@@ -223,7 +223,7 @@ defmodule ElixirQuake.Particles do
 
     if ramp >= 8,
       do: nil,
-      else: %{p | ramp: ramp, colour: elem(@ramp1, trunc(ramp)), velocity: {vx, vy, vz - grav}}
+      else: %{p | ramp: ramp, color: elem(@ramp1, trunc(ramp)), velocity: {vx, vy, vz - grav}}
   end
 
   defp step(%{kind: :explode2} = p, seconds, grav) do
@@ -232,7 +232,7 @@ defmodule ElixirQuake.Particles do
 
     if ramp >= 8,
       do: nil,
-      else: %{p | ramp: ramp, colour: elem(@ramp2, trunc(ramp)), velocity: {vx, vy, vz - grav}}
+      else: %{p | ramp: ramp, color: elem(@ramp2, trunc(ramp)), velocity: {vx, vy, vz - grav}}
   end
 
   defp step(%{kind: :blob} = p, seconds, grav) do

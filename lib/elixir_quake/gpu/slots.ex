@@ -30,7 +30,7 @@ defmodule ElixirQuake.Gpu.Slots do
   after.
   """
   @spec assign(t(), [key()]) ::
-          {%{key() => {pos_integer(), boolean()}}, [CauldronGPU.Stream.change()], t()}
+          {%{key() => {pos_integer(), boolean()}}, [Cauldron3D.Scene.Stream.change()], t()}
   def assign(%__MODULE__{} = slots, keys) do
     shown = MapSet.new(keys)
     {kept, gone} = Map.split_with(slots.ids, fn {key, _id} -> MapSet.member?(shown, key) end)

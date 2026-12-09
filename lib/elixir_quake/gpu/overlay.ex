@@ -9,7 +9,7 @@ defmodule ElixirQuake.Gpu.Overlay do
   """
 
   alias Cauldron3D.Frame
-  alias CauldronGPU.Texture
+  alias Cauldron3D.Scene.Texture
   alias ElixirQuake.Screen
 
   @see_through 255
@@ -28,28 +28,28 @@ defmodule ElixirQuake.Gpu.Overlay do
     %Texture{
       width: frame.width,
       height: frame.height,
-      pixels: rgba(frame, colours(Screen.palette(view, gamma))),
+      pixels: rgba(frame, colors(Screen.palette(view, gamma))),
       filter: :nearest,
       wrap: :clamp,
       mipmaps: false
     }
   end
 
-  defp rgba(%Frame{width: width, pixels: pixels}, colours) do
+  defp rgba(%Frame{width: width, pixels: pixels}, colors) do
     clear = :binary.copy(<<@see_through>>, width)
     transparent = :binary.copy(<<0, 0, 0, 0>>, width)
 
     for <<row::binary-size(^width) <- pixels>>,
       into: <<>>,
-      do: row(row, clear, transparent, colours)
+      do: row(row, clear, transparent, colors)
   end
 
-  defp row(clear, clear, transparent, _colours), do: transparent
+  defp row(clear, clear, transparent, _colors), do: transparent
 
-  defp row(row, _clear, _transparent, colours),
-    do: for(<<index <- row>>, into: <<>>, do: elem(colours, index))
+  defp row(row, _clear, _transparent, colors),
+    do: for(<<index <- row>>, into: <<>>, do: elem(colors, index))
 
-  defp colours(palette) do
+  defp colors(palette) do
     for(<<r, g, b <- palette>>, do: <<r, g, b, 255>>)
     |> List.to_tuple()
     |> put_elem(@see_through, <<0, 0, 0, 0>>)

@@ -1,11 +1,11 @@
 defmodule ElixirQuake.Game do
   @moduledoc """
-  Quake as a `Cauldron2D.Game`, single player: the held actions become Quake commands,
+  Quake as a `Cauldron.Game`, single player: the held actions become Quake commands,
   the server runs a frame each tick, and what it reports (its events; the player's packet
   is taken and left unread each frame) becomes the screen's effects
   and sounds.
 
-      Cauldron2D.World.start_link(game: ElixirQuake.Game, game_opts: [map: "start", skill: 1], hz: 60)
+      Cauldron.World.start_link(game: ElixirQuake.Game, game_opts: [map: "start", skill: 1], hz: 60)
 
   Options: `:map` (default `"start"`, the episode and skill hub) and `:skill` (0 to 3,
   default 1). Game files must have been loaded with `ElixirQuake.Assets.load/1`.
@@ -19,7 +19,7 @@ defmodule ElixirQuake.Game do
   death and the end of an episode are followed.
   """
 
-  @behaviour Cauldron2D.Game
+  @behaviour Cauldron.Game
 
   alias Cauldron3D.Vec
   alias ElixirQuake.{Effects, View}

@@ -1,6 +1,6 @@
 defmodule ElixirQuake.Screen do
   @moduledoc """
-  The flat parts of the player's picture, in palette colours: where the world view sits,
+  The flat parts of the player's picture, in palette colors: where the world view sits,
   the backdrop around it, the status bar, messages, the intermission tally, the closing
   text and an open menu, and the palette they are shown in.
 
@@ -63,7 +63,7 @@ defmodule ElixirQuake.Screen do
     }
   end
 
-  @doc "The whole picture before the world is put in: colour 0, or the background tile around a smaller view."
+  @doc "The whole picture before the world is put in: color 0, or the background tile around a smaller view."
   @spec backdrop(t()) :: Frame.t()
   def backdrop(%__MODULE__{width: width, height: height, size: size}) when size >= 100,
     do: Frame.new(width, height, 0)
@@ -85,7 +85,7 @@ defmodule ElixirQuake.Screen do
     |> menu(menu)
   end
 
-  @doc "The palette `view` is shown in: washed by its colour washes, then curved by `gamma`."
+  @doc "The palette `view` is shown in: washed by its color washes, then curved by `gamma`."
   @spec palette(map(), number()) :: binary()
   def palette(view, gamma) do
     base = Assets.get().palette
@@ -97,7 +97,7 @@ defmodule ElixirQuake.Screen do
     end
   end
 
-  @doc "Colour washes (`ElixirQuake.Effects.washes/3`) as one: `{r, g, b, share}`, colours 0 to 255 and `share` 0 to 1."
+  @doc "Color washes (`ElixirQuake.Effects.washes/3`) as one: `{r, g, b, share}`, colors 0 to 255 and `share` 0 to 1."
   @spec blend([{{number(), number(), number()}, number()}]) ::
           {float(), float(), float(), float()}
   def blend(washes) do
@@ -165,7 +165,7 @@ defmodule ElixirQuake.Screen do
       if view.notify == [] do
         frame
       else
-        lines = Text.centred(view.notify, 320, 255)
+        lines = Text.centered(view.notify, 320, 255)
 
         Frame.blit(
           frame,
@@ -180,7 +180,7 @@ defmodule ElixirQuake.Screen do
         frame
 
       lines ->
-        text = Text.centred(lines, 320, 255)
+        text = Text.centered(lines, 320, 255)
         scaled = Frame.scale(text, frame.width, max(round(text.height * scale * aspect), 1))
         Frame.blit(frame, scaled, {0, div(frame.height, 3)}, 255)
     end
@@ -189,7 +189,7 @@ defmodule ElixirQuake.Screen do
   defp overlay(frame, %{finale: {text, since}} = view, aspect) do
     shown = String.slice(text, 0, max(trunc((view.time - since) * 8), 0))
     lines = String.split(shown, "\n")
-    canvas = Text.centred(lines, 320, 255)
+    canvas = Text.centered(lines, 320, 255)
 
     scaled =
       Frame.scale(canvas, frame.width, max(round(canvas.height * frame.width / 320 * aspect), 1))
