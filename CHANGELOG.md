@@ -2,14 +2,17 @@
 
 ## [Unreleased]
 
-### Changed
+### Breaking changes
 
 - Names use American spelling, and the old names are gone:
   - `ElixirQuake.Gpu.Models.colour_material/3` is `color_material/3`.
   - `ElixirQuake.Text.centred/2` and `centred/3` are `centered/2` and `centered/3`.
   - A particle's `:colour` and a model's `:colours` are `:color` and `:colors`.
-  - Documentation and messages use American spelling: color, center, gray, license,
-    behavior and the -ize words.
+
+### Changed
+
+- Documentation and messages use American spelling: color, center, gray, license,
+  behavior and the -ize words.
 
 ## [0.2.0]
 
